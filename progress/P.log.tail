@@ -34,3 +34,4 @@ ROUND 29 PARALLEL (optimize31) — flat-memory / disk-backed DP, FULL grid + ada
   dp29 bnd 13/288: frontierIn=2000000 cand=1159286940 afterDom=3453235 kept=2000000 cull=YES (afterDom>2000000) midCulls=710 domDiscards=800833705 rss=1641MB seed(e/d/i)=12/0/1 423162 trans/s elapsed=24098s
   dp29 bnd 14/288: frontierIn=2000000 cand=1391663171 afterDom=2728617 kept=2000000 cull=YES (afterDom>2000000) midCulls=770 domDiscards=1003934554 rss=1545MB seed(e/d/i)=13/0/1 388336 trans/s elapsed=29844s
   dp29 bnd 15/288: frontierIn=2000000 cand=1147033802 afterDom=2694076 kept=2000000 cull=YES (afterDom>2000000) midCulls=650 domDiscards=819339726 rss=1605MB seed(e/d/i)=14/0/1 380941 trans/s elapsed=34107s
+  dp29 bnd 16/288: frontierIn=2000000 cand=1072695925 afterDom=2260227 kept=2000000 cull=YES (afterDom>2000000) midCulls=625 domDiscards=757935698 rss=1467MB seed(e/d/i)=15/0/1 376303 trans/s elapsed=38233s
