@@ -1,40 +1,3 @@
-[run-vps] launching config B: widthCap=2000000 minutes=2880 rssCeiling=5120MB tag=B at 2026-12-07T03:16:58+00:00
-strategy.ts (r18 candidate, live): score=1.429528558576 final=1.437163458933 ddPpm=5312 trades=69 (ETH 11, SOL 6, RAY 52) fees=0.169496693434 rejected=0 decisions=69
-  OK — score/final/dd match exactly (score=1.429528558576 final=1.437163458933 ddPpm=5312)
-rounds/r4-best.json: score=1.429517790255 final=1.437152633099 ddPpm=5312 trades=64 (ETH 11, SOL 6, RAY 47) fees=0.169495664836 rejected=0 decisions=64
-  OK — score/final/dd match exactly (score=1.429517790255 final=1.437152633099 ddPpm=5312)
-rounds/r6-best.json: score=1.429219257151 final=1.436852505573 ddPpm=5312 trades=57 (ETH 9, SOL 5, RAY 43) fees=0.160075206410 rejected=0 decisions=61
-  OK — score/final/dd match exactly (score=1.429219257151 final=1.436852505573 ddPpm=5312)
-rounds/r10-best.json: score=1.429339727780 final=1.436973619619 ddPpm=5312 trades=56 (ETH 10, SOL 5, RAY 41) fees=0.168677066685 rejected=2 decisions=61
-  OK — score/final/dd match exactly (score=1.429339727780 final=1.436973619619 ddPpm=5312)
-  suffix evaluator OK — identical to fastEval on 80 split checks
-VALIDATION PASSED
-ROUND 29 — flat-memory / disk-backed DP, FULL grid + adaptive width (Bro's VPS design). widthCap=2000000 cap=5312ppm budget=2880min rssCeiling=5120MB ckptEvery=24
-  dp29: running fdtest (flat vs object-engine differential) before the DP…
-  fdtest(1) incumbent walk: all 288 boundaries match simulate(); flatTerminal score=1.429528558576 final=1.437163458933 ddPpm=5312
-  fdtest(2) random walks: 222 (state, action) pairs identical (60 jointly DD-pruned)
-  fdtest(3) end-to-end: 120 mutated schedules match fastEval exactly
-  FLAT DIFFERENTIAL TEST PASSED
-  dp29: backpointers -> /root/btc-ledger-r29-vps/runs/B-work//rounds/r29-bp-B.bin (seed chain = nodes 0..288)
-  dp29 RUN: cap=5312ppm widthCap=2000000 (keep ALL post-dominance states up to the cap; peak-aware Pareto cull only above it) grid=81 values (FULL 20..100) assets=ETH/SOL/RAY steps=1..288 ACC_CAP=2500000 hashtable=2^23 budget=2880min rssCeiling=5120MB ckptEvery=24
-  dp29 bnd 1/288: frontierIn=1 cand=244 afterDom=244 kept=244 cull=no midCulls=0 domDiscards=0 rss=112MB seed(e/d/i)=1/0/0 244 trans/s elapsed=0s
-  dp29 bnd 2/288: frontierIn=244 cand=161353 afterDom=31435 kept=31435 cull=no midCulls=0 domDiscards=129918 rss=124MB seed(e/d/i)=2/0/0 161597 trans/s elapsed=1s
-  dp29 CULL #1 at boundary 3: accumulator compacted to 2000000 (mid-layer soft cap)
-  dp29 CULL #2 at boundary 3: accumulator compacted to 2000000 (mid-layer soft cap)
-  dp29 bnd 3/288: frontierIn=31435 cand=8377790 afterDom=2123504 kept=2000000 cull=YES (afterDom>2000000) midCulls=2 domDiscards=5254286 rss=775MB seed(e/d/i)=3/0/0 214268 trans/s elapsed=66s
-  dp29 CULL #3 at boundary 4: accumulator compacted to 2000000 (mid-layer soft cap)
-  dp29 CULL #4 at boundary 4: accumulator compacted to 2000000 (mid-layer soft cap)
-  dp29 CULL #5 at boundary 4: accumulator compacted to 2000000 (mid-layer soft cap)
-  dp29 CULL #6 at boundary 4: accumulator compacted to 2000000 (mid-layer soft cap)
-  dp29 CULL #7 at boundary 4: accumulator compacted to 2000000 (mid-layer soft cap)
-  dp29 CULL #8 at boundary 4: accumulator compacted to 2000000 (mid-layer soft cap)
-  dp29 CULL #9 at boundary 4: accumulator compacted to 2000000 (mid-layer soft cap)
-  dp29 CULL #10 at boundary 4: accumulator compacted to 2000000 (mid-layer soft cap)
-  dp29 CULL #11 at boundary 4: accumulator compacted to 2000000 (mid-layer soft cap)
-  dp29 CULL #12 at boundary 4: accumulator compacted to 2000000 (mid-layer soft cap)
-  dp29 CULL #13 at boundary 4: accumulator compacted to 2000000 (mid-layer soft cap)
-  dp29 CULL #14 at boundary 4: accumulator compacted to 2000000 (mid-layer soft cap)
-  dp29 CULL #15 at boundary 4: accumulator compacted to 2000000 (mid-layer soft cap)
   dp29 CULL #16 at boundary 4: accumulator compacted to 2000000 (mid-layer soft cap)
   dp29 CULL #17 at boundary 4: accumulator compacted to 2000000 (mid-layer soft cap)
   dp29 CULL #18 at boundary 4: accumulator compacted to 2000000 (mid-layer soft cap)
@@ -286,3 +249,52 @@ ROUND 29 — flat-memory / disk-backed DP, FULL grid + adaptive width (Bro's VPS
   dp29 CULL #262 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
   dp29 CULL #263 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
   dp29 CULL #264 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #265 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #266 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #267 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #268 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #269 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #270 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #271 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #272 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #273 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #274 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #275 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #276 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #277 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #278 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #279 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #280 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #281 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #282 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #283 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #284 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #285 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #286 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #287 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #288 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #289 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #290 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #291 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #292 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #293 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #294 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #295 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #296 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #297 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #298 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #299 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #300 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #301 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #302 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #303 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #304 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #305 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #306 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #307 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #308 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #309 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #310 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #311 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #312 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
+  dp29 CULL #313 at boundary 6: accumulator compacted to 2000000 (mid-layer soft cap)
