@@ -1,0 +1,5 @@
+# runs/ holds the DP work copies: backpointer files grow to hundreds of
+# MB (config A) or several GB (config B). NEVER commit runs/.
+# progress/ is the reporting channel and MUST be committed (the
+# reporter does it automatically every 15 minutes).
+runs/
