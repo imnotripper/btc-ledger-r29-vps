@@ -1,5 +1,3 @@
-  dp29 CULL #1092 at boundary 30: accumulator compacted to 250000 (mid-layer soft cap)
-  dp29 CULL #1093 at boundary 30: accumulator compacted to 250000 (mid-layer soft cap)
   dp29 CULL #1094 at boundary 30: accumulator compacted to 250000 (mid-layer soft cap)
   dp29 CULL #1095 at boundary 30: accumulator compacted to 250000 (mid-layer soft cap)
   dp29 bnd 30/288: frontierIn=250000 cand=39365213 afterDom=537990 kept=250000 cull=YES (afterDom>250000) midCulls=23 domDiscards=27327223 rss=252MB seed(e/d/i)=27/0/3 263841 trans/s elapsed=15088s
@@ -298,3 +296,5 @@
   dp29 CULL #1385 at boundary 34: accumulator compacted to 250000 (mid-layer soft cap)
   dp29 CULL #1386 at boundary 34: accumulator compacted to 250000 (mid-layer soft cap)
   dp29 CULL #1387 at boundary 34: accumulator compacted to 250000 (mid-layer soft cap)
+  dp29 CULL #1388 at boundary 34: accumulator compacted to 250000 (mid-layer soft cap)
+  dp29 bnd 34/288: frontierIn=250000 cand=76586156 afterDom=303100 kept=250001 cull=YES (afterDom>250000) midCulls=73 domDiscards=39783056 rss=270MB seed(e/d/i)=30/0/4 252792 trans/s elapsed=17174s

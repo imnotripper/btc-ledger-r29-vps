@@ -1,0 +1,26 @@
+[run-vps] launching config P: widthCap=2000000 minutes=2880 rssCeiling=5120MB tag=P at 2026-12-07T07:00:09+00:00
+strategy.ts (r18 candidate, live): score=1.429528558576 final=1.437163458933 ddPpm=5312 trades=69 (ETH 11, SOL 6, RAY 52) fees=0.169496693434 rejected=0 decisions=69
+  OK — score/final/dd match exactly (score=1.429528558576 final=1.437163458933 ddPpm=5312)
+rounds/r4-best.json: score=1.429517790255 final=1.437152633099 ddPpm=5312 trades=64 (ETH 11, SOL 6, RAY 47) fees=0.169495664836 rejected=0 decisions=64
+  OK — score/final/dd match exactly (score=1.429517790255 final=1.437152633099 ddPpm=5312)
+rounds/r6-best.json: score=1.429219257151 final=1.436852505573 ddPpm=5312 trades=57 (ETH 9, SOL 5, RAY 43) fees=0.160075206410 rejected=0 decisions=61
+  OK — score/final/dd match exactly (score=1.429219257151 final=1.436852505573 ddPpm=5312)
+rounds/r10-best.json: score=1.429339727780 final=1.436973619619 ddPpm=5312 trades=56 (ETH 10, SOL 5, RAY 41) fees=0.168677066685 rejected=2 decisions=61
+  OK — score/final/dd match exactly (score=1.429339727780 final=1.436973619619 ddPpm=5312)
+  suffix evaluator OK — identical to fastEval on 80 split checks
+VALIDATION PASSED
+ROUND 29 PARALLEL (optimize31) — flat-memory / disk-backed DP, FULL grid + adaptive width, worker_threads sharded dedup. widthCap=2000000 cap=5312ppm budget=2880min rssCeiling=5120MB workers=5 ckptEvery=24
+  dp31: running fdtest (flat vs object-engine differential) before the DP…
+  fdtest(1) incumbent walk: all 288 boundaries match simulate(); flatTerminal score=1.429528558576 final=1.437163458933 ddPpm=5312
+  fdtest(2) random walks: 222 (state, action) pairs identical (60 jointly DD-pruned)
+  fdtest(3) end-to-end: 120 mutated schedules match fastEval exactly
+  FLAT DIFFERENTIAL TEST PASSED
+  dp29: backpointers -> /root/btc-ledger-r29-vps/runs/P-work//rounds/r29-bp-P.bin (seed chain = nodes 0..288)
+  dp29 RUN: cap=5312ppm widthCap=2000000 (keep ALL post-dominance states up to the cap; peak-aware Pareto cull only above it) grid=81 values (FULL 20..100) assets=ETH/SOL/RAY steps=1..288 ACC_CAP=2500000 hashtable=2^23 budget=2880min rssCeiling=5120MB ckptEvery=24
+  dp31: worker pool ready (5 workers, sharded by state-key hash)
+  dp29 bnd 1/288: frontierIn=1 cand=244 afterDom=244 kept=244 cull=no midCulls=0 domDiscards=0 rss=275MB seed(e/d/i)=1/0/0 244 trans/s elapsed=1s
+  dp29 bnd 2/288: frontierIn=244 cand=161353 afterDom=31435 kept=31435 cull=no midCulls=0 domDiscards=129918 rss=312MB seed(e/d/i)=2/0/0 77430 trans/s elapsed=2s
+  dp31: main accumulator grown to 5000000 entries (merged live set 3123502)
+  dp29 bnd 3/288: frontierIn=31435 cand=8377790 afterDom=3123502 kept=2000000 cull=YES (afterDom>2000000) midCulls=0 domDiscards=5254288 rss=966MB seed(e/d/i)=3/0/0 284143 trans/s elapsed=50s
+  dp29 bnd 4/288: frontierIn=2000000 cand=187124189 afterDom=4170113 kept=2000000 cull=YES (afterDom>2000000) midCulls=120 domDiscards=122954076 rss=1598MB seed(e/d/i)=4/0/0 601113 trans/s elapsed=1564s
+  dp29 bnd 5/288: frontierIn=2000000 cand=146615327 afterDom=3298453 kept=2000000 cull=YES (afterDom>2000000) midCulls=75 domDiscards=105816874 rss=1526MB seed(e/d/i)=5/0/0 601212 trans/s elapsed=3078s
