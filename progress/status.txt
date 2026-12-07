@@ -1,4 +1,4 @@
-BTC Ledger R29 progress — updated 2026-12-07T20:25:50+00:00
+BTC Ledger R29 progress — updated 2026-12-07T20:40:54+00:00
 == config A ==
   dp29 bnd 146/288: frontierIn=250000 cand=218107454 afterDom=724306 kept=250000 cull=YES (afterDom>250000) midCulls=115 domDiscards=159883148 rss=375MB seed(e/d/i)=115/0/31 251465 trans/s elapsed=61597s
 == config B ==
