@@ -3,6 +3,9 @@
 #
 #   bash run-vps.sh A    config A: width cap 250,000 (keep-all frontier)
 #   bash run-vps.sh B    config B: width cap 2,000,000 (hard cap)
+#   bash run-vps.sh P    config P: width cap 2,000,000, PARALLEL engine
+#                        (optimize31, worker_threads) under nice -n 10
+#                        with WORKERS_P workers — replaces config B.
 #
 # Each launch starts the DP in the background with nohup (it survives
 # logout / tmux close) inside its OWN work copy of the package
@@ -32,12 +35,12 @@ reporter_loop() {
     mkdir -p progress
     {
       echo "BTC Ledger R29 progress — updated $(date -Is)"
-      for c in A B; do
+      for c in A B P; do
         echo "== config $c =="
         if [ -f "runs/$c.log" ]; then
           tail -n 300 "runs/$c.log" > "progress/$c.log.tail"
           grep "dp29 bnd" "runs/$c.log" | tail -n 1 || echo "(no boundary lines yet)"
-          grep -E "SUCCESS|dp29 BEST|ABORT|SMOKE DONE|dp29 DONE" "runs/$c.log" | tail -n 2 || true
+          grep -E "SUCCESS|dp29 BEST|ABORT|FATAL|SMOKE DONE|dp29 DONE" "runs/$c.log" | tail -n 2 || true
         else
           echo "(not launched)"
         fi
@@ -74,10 +77,19 @@ if [ "${1:-}" = "__reporter" ]; then
 fi
 
 CFG="${1:-}"
+# --- config P CPU policy (EDIT ME) ---------------------------------------
+# Bro has previously received a provider fair-use warning for sustained
+# 100% CPU on this VPS. Config P therefore runs under `nice -n 10` with
+# WORKERS_P worker threads: config A (1 core) + P (~WORKERS_P cores)
+# keeps total sustained load around 6/8 cores ≈ 75% max, typically less.
+# If the provider complains, lower WORKERS_P to 3-4 and relaunch P (its
+# checkpoints do NOT depend on the worker count — see RUNBOOK "Swap B → P").
+WORKERS_P=5
 case "$CFG" in
   A) CAP=250000;  MINUTES=1440; RSS=2048 ;;
   B) CAP=2000000; MINUTES=2880; RSS=5120 ;;
-  *) echo "usage: bash run-vps.sh A|B" >&2; exit 2 ;;
+  P) CAP=2000000; MINUTES=2880; RSS=5120 ;;
+  *) echo "usage: bash run-vps.sh A|B|P" >&2; exit 2 ;;
 esac
 
 WORK="runs/$CFG-work"
@@ -96,11 +108,20 @@ else
     # The three reference schedules MUST ride along: validate() reads
     # them from <workdir>/rounds/ before any mode is allowed to run.
     cp optimize30.js optimize30.ts sim.ts strategy.ts main.ts "$WORK/"
+    if [ "$CFG" = "P" ]; then
+      # The parallel engine ships alongside; optimize31.js spawns its
+      # workers from its own file, so no extra worker file is needed.
+      cp optimize31.js optimize31.ts "$WORK/"
+    fi
     cp rounds/r4-best.json rounds/r6-best.json rounds/r10-best.json "$WORK/rounds/"
     cp -r u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4-kit "$WORK/"
   fi
   echo "[run-vps] launching config $CFG: widthCap=$CAP minutes=$MINUTES rssCeiling=${RSS}MB tag=$CFG at $(date -Is)" >> "$LOGF"
-  ( cd "$WORK" && nohup env DP29_TAG="$CFG" node optimize30.js dp29 5312 "$CAP" "$MINUTES" "$RSS" >> "$ROOT/$LOGF" 2>&1 & echo $! > "$ROOT/$PIDF" )
+  if [ "$CFG" = "P" ]; then
+    ( cd "$WORK" && nohup env DP29_TAG="$CFG" nice -n 10 node optimize31.js dp31 5312 "$CAP" "$MINUTES" "$RSS" "$WORKERS_P" >> "$ROOT/$LOGF" 2>&1 & echo $! > "$ROOT/$PIDF" )
+  else
+    ( cd "$WORK" && nohup env DP29_TAG="$CFG" node optimize30.js dp29 5312 "$CAP" "$MINUTES" "$RSS" >> "$ROOT/$LOGF" 2>&1 & echo $! > "$ROOT/$PIDF" )
+  fi
   echo "config $CFG launched (pid $(cat "$PIDF")); log: $LOGF"
 fi
 

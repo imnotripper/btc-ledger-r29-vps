@@ -17,12 +17,20 @@ space:
 matters if it is **strictly > 1.429528558583**. `r29-best.json` is written
 *only* when a run clears that bar.
 
-**The two configs** (both launched, they run concurrently):
+**The configs** (A launched first; B was launched with it but is being
+replaced by P — see "Swap B → P" below):
 
 | Config | Width cap | Time budget | RSS ceiling | Backpointer file (worst case) |
 |---|---|---|---|---|
 | A | 250,000 (keep-all) | 1440 min | 2048 MB | ~0.6 GB |
 | B | 2,000,000 (hard cap) | 2880 min | 5120 MB | ~4.6 GB |
+| P | 2,000,000 (hard cap), parallel engine, 5 workers, `nice -n 10` | 2880 min | 5120 MB | ~4.6 GB |
+
+Config P is `optimize31.js`: the same DP with per-boundary expansion +
+dedup/dominance sharded across worker threads (dominance stays exact;
+backpointers, checkpoints and the `r29-best.json` rule are unchanged).
+Its log lines keep the `dp29` prefix, so the reporter and this runbook's
+reading guide apply verbatim.
 
 Assumes a VPS with **8 cores / 8 GB RAM** and **Node.js ≥ 20** (developed
 and smoke-tested on Node v24.22.1; check with `node --version`).
@@ -46,6 +54,42 @@ every 15 minutes it copies the log tails, checkpoint manifests and any
 `r29-best.json` into `progress/`, commits and pushes. **The main agent
 monitors the runs through `progress/` in this repo** — nothing else needs
 to be sent anywhere.
+
+## Swap B → P
+
+Config B (single-threaded, width cap 2M) progresses at ~55 min per
+boundary on this box and cannot finish 288 boundaries before the
+deadline. Config P is the same search on the parallel engine. To swap:
+
+```bash
+cd <repo-dir>                 # the clone root
+git pull                       # brings in optimize31.js + the updated run-vps.sh
+kill "$(cat runs/B.pid)"       # stop config B (its checkpoints stay on disk, unused)
+bash run-vps.sh P              # launches P in runs/P-work/, log runs/P.log
+```
+
+- **CPU policy:** Bro has previously received a provider fair-use
+  warning for sustained 100% CPU on this VPS. P is therefore capped at
+  **5 workers** (the `WORKERS_P` constant at the top of the P block in
+  `run-vps.sh`) and launched under **`nice -n 10`**, so config A
+  (1 core) + P (~5 cores) keeps total sustained load around 6/8 cores
+  ≈ 75% max, typically less. If the provider complains, lower
+  `WORKERS_P` to 3 and relaunch P — that is safe mid-campaign: **P's
+  checkpoints do not depend on the worker count** (nothing
+  worker-dependent is persisted; worker count only changes how the
+  dedup table is sharded in memory). Resume P from its last checkpoint
+  after the relaunch (see "Checkpoint / resume", using `dp31resume`).
+  One precision: a resumed run always continues from the exact
+  sha-verified checkpoint layer, but when shard mid-layer culls have
+  fired, which states they discard depends on child arrival order —
+  so a resumed run's later trajectory can differ from an uninterrupted
+  run's (true for any worker count, including the same one). Both are
+  equally valid searches; dominance between culls stays exact. (In
+  no-cull regimes resume is bit-identical to continuous — verified.)
+- **Config A is untouched by the swap** and keeps running
+  single-threaded. A's in-flight run and checkpoints can NOT be taken
+  over by the parallel engine (each run owns its backpointer file and
+  node-id space) — do not restart A.
 
 Optional, if you want to watch live in tmux instead:
 
@@ -106,12 +150,16 @@ of the package runtime files:
 DP29_TAG=A node optimize30.js dp29 5312 250000  1440 2048
 # config B
 DP29_TAG=B node optimize30.js dp29 5312 2000000 2880 5120
+# config P (parallel engine, nice + worker count — see "Swap B → P")
+DP29_TAG=P nice -n 10 node optimize31.js dp31 5312 2000000 2880 5120 5
 ```
 
 CLI shape: `node optimize30.js dp29 [capPpm] [widthCap] [minutes]
 [rssCeilingMB]` — defaults `5312 / 2000000 / 110 / 6144`. Modes:
 `validate`, `fdtest`, `dp29`, `dp29r` (same as dp29, logs to
 `rounds/r29-restart.log`), `dp29resume`, `ckpttest`.
+`optimize31.js` mirrors this as `dp31 / dp31r / dp31resume` with one
+extra optional trailing arg: the worker count (default `cpus - 1`).
 Env: `DP29_TAG` names the backpointer/checkpoint files; `DP29_STEPS=N`
 limits the horizon (smoke tests only).
 
@@ -124,7 +172,8 @@ npx tsc optimize30.ts --target es2022 --module es2022 --moduleResolution bundler
 ```
 
 (tsc prints type errors about missing `@types/node`; it still emits —
-that is how the R28 build was made too.)
+that is how the R28 build was made too.) `optimize31.js` was built from
+`optimize31.ts` with the identical command.
 
 ## Checkpoint / resume
 
@@ -147,6 +196,26 @@ proof that checkpointing is sound on this machine (runs ~25 min at width
 20,000): `node optimize30.js ckpttest` — the verdict line must say
 `RESUME == CONTINUOUS`.
 
+Config P resumes the same way from its own work copy with the parallel
+engine (worker count may differ from the original launch — checkpoints
+do not depend on it):
+
+```bash
+cd runs/P-work
+nohup env DP29_TAG=P nice -n 10 node optimize31.js dp31resume 5312 2000000 2880 5120 5 >> ../P.log 2>&1 &
+cd ../..
+```
+
+Note: `node optimize31.js ckpttest` (width 20,000) is expected to print
+a MISMATCH verdict — at that width shard culls fire and the parallel
+engine is nondeterministic in the cull regime (two identical continuous
+runs also produce different layer hashes; verified 2026-12-07). The
+parallel engine's resume soundness was verified in the no-cull regime
+instead: at cap 2,000, a 0→48 continuous run and a 24→resume→48 run
+produced the identical layer hash, seed accounting and backpointer
+offset. The `optimize30.js ckpttest` verdict above remains the gate for
+the sequential engine.
+
 ## Expected artifacts
 
 Per config, under `runs/<cfg>-work/rounds/`:
@@ -162,7 +231,8 @@ Per config, under `runs/<cfg>-work/rounds/`:
 - `r29.log` — the DP's own log file (same lines as `runs/<cfg>.log`).
 
 In the repo root: `progress/status.txt`, `progress/A.log.tail`,
-`progress/B.log.tail`, `progress/manifest-A.json`, `progress/manifest-B.json`,
+`progress/B.log.tail`, `progress/P.log.tail`, `progress/manifest-A.json`,
+`progress/manifest-B.json`, `progress/manifest-P.json`,
 `progress/best-*.json` — committed + pushed by the reporter every
 15 minutes.
 
@@ -170,6 +240,9 @@ In the repo root: `progress/status.txt`, `progress/A.log.tail`,
 
 ```
 optimize30.ts / optimize30.js   the optimizer (source + compiled)
+optimize31.ts / optimize31.js   the parallel engine (config P; workers
+                                spawn from optimize31.js itself — no
+                                separate worker file)
 sim.ts                          reference simulator (prelude source lineage)
 strategy.ts                     the incumbent R18 strategy (seed + grade target)
 main.ts                         entry point used by grade-local confirmation
