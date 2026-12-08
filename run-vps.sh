@@ -6,6 +6,13 @@
 #   bash run-vps.sh P    config P: width cap 2,000,000, PARALLEL engine
 #                        (optimize31, worker_threads) under nice -n 10
 #                        with WORKERS_P workers — replaces config B.
+#   bash run-vps.sh R31  config R31: ROUND 31 lexicographic DP
+#                        (optimize32, sequential): DD lock 5312 ppm +
+#                        final-maximal culling, dual seed R18 + R30
+#                        tie; width cap 250,000 like A, budget 2880
+#                        min so one launch spans to the deadline.
+#                        Launch ONLY when config A has ended or died
+#                        (one sequential DP at a time on this box).
 #
 # Each launch starts the DP in the background with nohup (it survives
 # logout / tmux close) inside its OWN work copy of the package
@@ -35,21 +42,28 @@ reporter_loop() {
     mkdir -p progress
     {
       echo "BTC Ledger R29 progress — updated $(date -Is)"
-      for c in A B P; do
+      for c in A B P R31; do
         echo "== config $c =="
         if [ -f "runs/$c.log" ]; then
           tail -n 300 "runs/$c.log" > "progress/$c.log.tail"
-          grep "dp29 bnd" "runs/$c.log" | tail -n 1 || echo "(no boundary lines yet)"
-          grep -E "SUCCESS|dp29 BEST|ABORT|FATAL|SMOKE DONE|dp29 DONE" "runs/$c.log" | tail -n 2 || true
+          grep -E "dp29 bnd|dp32 bnd" "runs/$c.log" | tail -n 1 || echo "(no boundary lines yet)"
+          grep -E "SUCCESS|dp29 BEST|dp32 BEST|ABORT|FATAL|SMOKE DONE|dp29 DONE|dp32 DONE" "runs/$c.log" | tail -n 2 || true
         else
           echo "(not launched)"
         fi
         m="runs/$c-work/rounds/r29-ckpt-manifest-$c.json"
         [ -f "$m" ] && cp "$m" "progress/manifest-$c.json"
+        m31="runs/$c-work/rounds/r31-ckpt-manifest-$c.json"
+        [ -f "$m31" ] && cp "$m31" "progress/manifest-$c.json"
         b="runs/$c-work/rounds/r29-best.json"
         if [ -f "$b" ]; then
           cp "$b" "progress/best-$c.json"
           echo "*** r29-best.json EXISTS for config $c — score above the submit bar ***"
+        fi
+        b31="runs/$c-work/rounds/r31-best.json"
+        if [ -f "$b31" ]; then
+          cp "$b31" "progress/best-$c.json"
+          echo "*** r31-best.json EXISTS for config $c — WIN CONDITION met (beats the rank-1 cluster) ***"
         fi
       done
     } > progress/status.txt.tmp 2>/dev/null
@@ -89,7 +103,8 @@ case "$CFG" in
   A) CAP=250000;  MINUTES=1440; RSS=2048 ;;
   B) CAP=2000000; MINUTES=2880; RSS=5120 ;;
   P) CAP=2000000; MINUTES=2880; RSS=5120 ;;
-  *) echo "usage: bash run-vps.sh A|B|P" >&2; exit 2 ;;
+  R31) CAP=250000; MINUTES=2880; RSS=2048 ;;
+  *) echo "usage: bash run-vps.sh A|B|P|R31" >&2; exit 2 ;;
 esac
 
 WORK="runs/$CFG-work"
@@ -113,12 +128,18 @@ else
       # workers from its own file, so no extra worker file is needed.
       cp optimize31.js optimize31.ts "$WORK/"
     fi
-    cp rounds/r4-best.json rounds/r6-best.json rounds/r10-best.json "$WORK/rounds/"
+    if [ "$CFG" = "R31" ]; then
+      # The R31 lexicographic engine (sequential, optimize30 lineage).
+      cp optimize32.js optimize32.ts "$WORK/"
+    fi
+    cp rounds/r4-best.json rounds/r6-best.json rounds/r10-best.json rounds/r31-tie.json "$WORK/rounds/"
     cp -r u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4-kit "$WORK/"
   fi
   echo "[run-vps] launching config $CFG: widthCap=$CAP minutes=$MINUTES rssCeiling=${RSS}MB tag=$CFG at $(date -Is)" >> "$LOGF"
   if [ "$CFG" = "P" ]; then
     ( cd "$WORK" && nohup env DP29_TAG="$CFG" nice -n 10 node optimize31.js dp31 5312 "$CAP" "$MINUTES" "$RSS" "$WORKERS_P" >> "$ROOT/$LOGF" 2>&1 & echo $! > "$ROOT/$PIDF" )
+  elif [ "$CFG" = "R31" ]; then
+    ( cd "$WORK" && nohup env DP32_TAG="$CFG" node optimize32.js dp32 5312 "$CAP" "$MINUTES" "$RSS" >> "$ROOT/$LOGF" 2>&1 & echo $! > "$ROOT/$PIDF" )
   else
     ( cd "$WORK" && nohup env DP29_TAG="$CFG" node optimize30.js dp29 5312 "$CAP" "$MINUTES" "$RSS" >> "$ROOT/$LOGF" 2>&1 & echo $! > "$ROOT/$PIDF" )
   fi

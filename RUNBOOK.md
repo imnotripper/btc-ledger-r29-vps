@@ -1,5 +1,63 @@
 # BTC Ledger — ROUND 29 VPS Runbook
 
+## ROUND 31 (R31) — lexicographic DP (added 2026-12-08)
+
+R31 (`optimize32.js`, config name `R31`) is the successor search to
+config A: same engine and width (250,000), but the frontier is culled
+**final-maximal under a hard DD lock** (DD ≤ 5312 ppm pruned at the
+transition level; culling ranks terminal value only, with peak/ratio
+kept as a Pareto guard) and the search is seeded with BOTH R18 and the
+R30 tie schedule, so its result can never end below the known tie
+(score 1429528558583, final 1437163458941). It writes
+`rounds/r31-best.json` **only** when a schedule beats the rank-1
+cluster: score above 1429528558583, or that score with a higher final.
+Design + local validation: `rounds/r31-validation.md` in the bot repo
+(gates: validate 3/3, fdtest bit-exact, width-1000 full run reached
+the tie exactly, resume == continuous proven).
+
+**When to launch:** only when config A has ended or died — one
+sequential DP at a time on this box (A + R31 together would halve
+both and blow the CPU budget).
+
+**Launch (from the repo root, after `git pull`):**
+
+```sh
+kill $(cat runs/reporter.pid) 2>/dev/null; bash run-vps.sh R31
+```
+
+(The `kill` restarts the reporter with the new script so it mirrors
+R31's `r31-best.json` and manifest; the launch itself starts the
+reporter if none is running.) Equivalent raw command inside
+`runs/R31-work/`:
+`DP32_TAG=R31 node optimize32.js dp32 5312 250000 2880 2048`.
+Note the budget: **2880 min (48 h)** — one launch is meant to span
+the whole remaining window; checkpoints every 24 boundaries make a
+resume cheap if it still stops early.
+
+**Expected pace / size:** ~7.5–12.5 min per boundary (config A's
+observed pace at the same width), ~36–60 h for all 288 boundaries,
+peak RSS ~1.5 GB (ceiling 2048 MB), backpointer file a few hundred MB
+(boundaries × width × 8 B + seed chains). Log lines read
+`dp32 bnd N/288: … seed(e/d/i)=… tie(e/d/i)=…` — both seeds must sum
+to N at every boundary.
+
+**Resume** (after a budget stop / kill / reboot; work copy and
+backpointer file must still exist):
+
+```sh
+cd runs/R31-work && nohup env DP32_TAG=R31 node optimize32.js dp32resume 5312 250000 2880 2048 >> ../R31.log 2>&1 &
+```
+
+**Result:** the reporter mirrors `runs/R31-work/rounds/r31-best.json`
+to `progress/best-R31.json` (and prints a `*** WIN CONDITION met ***`
+line) within 15 minutes of the run finishing; fetch it from the repo.
+No file = no win — the run's last log lines (`dp32 BEST terminal: …`)
+say what it reached. As with R29, the in-run grade-local confirmation
+will log a failure on the VPS (no kit CLI in this package) — expected
+and non-fatal; any `r31-best.json` is re-graded locally before use.
+
+## Round 29 design (the original runbook follows)
+
 **What this is.** Round 29 of the BTC Ledger optimizer: R28's flat-memory /
 disk-backed DP (proven design, converged on the incumbent exactly at width
 55,000 with a 20-value pct grid), re-run with a genuinely expanded search
