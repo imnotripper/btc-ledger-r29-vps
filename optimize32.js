@@ -3165,8 +3165,8 @@ function dp32InitFresh(capPpm, W) {
     buildLatestBefore();
     gBpPath = `${repoDir}/rounds/r31-bp-${ckptTag}.bin`;
     dp32BuildSeeds();
-    bpFd = openSync(gBpPath, "w+");
-  bpWritePos = 0; // read/write: the terminal phase reads backpointers back from this fd
+    bpFd = openSync(gBpPath, "w+"); // read/write: the terminal phase reads backpointers back from this fd
+  bpWritePos = 0;
     dp32WriteSeedChains();
     log(`  dp32: backpointers -> ${gBpPath} (seed chains = nodes 0..${NSTEPS} R18, ${TIE_NODE_BASE}..${TIE_NODE_BASE + NSTEPS} tie)`);
     dp32AllocLayer(W);

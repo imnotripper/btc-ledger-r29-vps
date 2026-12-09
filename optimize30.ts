@@ -2609,8 +2609,8 @@ function dp29InitFresh(capPpm: number, W: number): void {
   buildLatestBefore();
   gBpPath = `${repoDir}/rounds/r29-bp-${ckptTag}.bin`;
   dp29BuildIncumbent();
-  bpFd = openSync(gBpPath, "w+");
-  bpWritePos = 0; // read/write: the terminal phase reads backpointers back from this fd
+  bpFd = openSync(gBpPath, "w+"); // read/write: the terminal phase reads backpointers back from this fd
+  bpWritePos = 0;
   dp29WriteSeedChain();
   log(`  dp29: backpointers -> ${gBpPath} (seed chain = nodes 0..${NSTEPS})`);
   dp29AllocLayer(W);
