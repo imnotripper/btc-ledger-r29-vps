@@ -1,4 +1,3 @@
-  dp29 CULL #14785 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
   dp29 CULL #14786 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
   dp29 CULL #14787 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
   dp29 CULL #14788 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
@@ -298,3 +297,4 @@ RangeError: Invalid array length
     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
 
 Node.js v22.23.5
+nohup: ignoring input
