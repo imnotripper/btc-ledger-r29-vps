@@ -39,3 +39,73 @@ ROUND 31 — lexicographic DP: DD lock + final-maximal culling, dual seed R18 + 
   dp32 CULL #16 at boundary 4: accumulator compacted to 250000 (mid-layer soft cap)
   dp32 CULL #17 at boundary 4: accumulator compacted to 250000 (mid-layer soft cap)
 [run-vps] launching config R31: widthCap=250000 minutes=2880 rssCeiling=2048MB tag=R31 at 2026-12-09T02:49:56+00:00
+strategy.ts (r18 candidate, live): score=1.429528558576 final=1.437163458933 ddPpm=5312 trades=69 (ETH 11, SOL 6, RAY 52) fees=0.169496693434 rejected=0 decisions=69
+  OK — score/final/dd match exactly (score=1.429528558576 final=1.437163458933 ddPpm=5312)
+rounds/r4-best.json: score=1.429517790255 final=1.437152633099 ddPpm=5312 trades=64 (ETH 11, SOL 6, RAY 47) fees=0.169495664836 rejected=0 decisions=64
+  OK — score/final/dd match exactly (score=1.429517790255 final=1.437152633099 ddPpm=5312)
+rounds/r6-best.json: score=1.429219257151 final=1.436852505573 ddPpm=5312 trades=57 (ETH 9, SOL 5, RAY 43) fees=0.160075206410 rejected=0 decisions=61
+  OK — score/final/dd match exactly (score=1.429219257151 final=1.436852505573 ddPpm=5312)
+rounds/r10-best.json: score=1.429339727780 final=1.436973619619 ddPpm=5312 trades=56 (ETH 10, SOL 5, RAY 41) fees=0.168677066685 rejected=2 decisions=61
+  OK — score/final/dd match exactly (score=1.429339727780 final=1.436973619619 ddPpm=5312)
+  suffix evaluator OK — identical to fastEval on 80 split checks
+VALIDATION PASSED
+ROUND 31 — lexicographic DP: DD lock + final-maximal culling, dual seed R18 + R30 tie (Bro, 2026-12-08). widthCap=250000 cap=5312ppm budget=2880min rssCeiling=2048MB ckptEvery=24
+  dp32: running fdtest (flat vs object-engine differential) before the DP…
+  fdtest(1) incumbent walk: all 288 boundaries match simulate(); flatTerminal score=1.429528558576 final=1.437163458933 ddPpm=5312
+  fdtest(2) random walks: 222 (state, action) pairs identical (60 jointly DD-pruned)
+  fdtest(3) end-to-end: 120 mutated schedules match fastEval exactly
+  FLAT DIFFERENTIAL TEST PASSED
+  dp32 tie seed (rounds/r31-tie.json): score=1.429528558583 final=1.437163458941 ddPpm=5312 trades=57 (ETH 10, SOL 5, RAY 42) fees=0.169496693436 rejected=0
+  dp32: backpointers -> /root/btc-ledger-r29-vps/runs/R31-work//rounds/r31-bp-R31.bin (seed chains = nodes 0..288 R18, 289..577 tie)
+  dp32 RUN: LEXICOGRAPHIC (DD lock 5312ppm hard prune; cull ranks terminal value only, peak/ratio as Pareto guard) widthCap=250000 (keep ALL post-dominance states up to the cap; lexicographic cull only above it) grid=81 values (FULL 20..100) assets=ETH/SOL/RAY steps=1..288 ACC_CAP=750000 hashtable=2^22 budget=2880min rssCeiling=2048MB ckptEvery=24 seeds=R18+tie
+  dp32 bnd 1/288: frontierIn=1 cand=244 afterDom=244 kept=244 cull=no midCulls=0 domDiscards=0 rss=99MB seed(e/d/i)=1/0/0 tie(e/d/i)=1/0/0 244 trans/s elapsed=0s
+  dp32 bnd 2/288: frontierIn=244 cand=161353 afterDom=31435 kept=31435 cull=no midCulls=0 domDiscards=129918 rss=104MB seed(e/d/i)=2/0/0 tie(e/d/i)=2/0/0 161597 trans/s elapsed=1s
+  dp32 CULL #1 at boundary 3: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #2 at boundary 3: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #3 at boundary 3: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #4 at boundary 3: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #5 at boundary 3: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 bnd 3/288: frontierIn=31435 cand=8377790 afterDom=623505 kept=250000 cull=YES (afterDom>250000) midCulls=5 domDiscards=5254285 rss=290MB seed(e/d/i)=3/0/0 tie(e/d/i)=3/0/0 236120 trans/s elapsed=60s
+  dp32 CULL #6 at boundary 4: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #7 at boundary 4: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #8 at boundary 4: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #9 at boundary 4: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #10 at boundary 4: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #11 at boundary 4: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #12 at boundary 4: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #13 at boundary 4: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #14 at boundary 4: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #15 at boundary 4: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #16 at boundary 4: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #17 at boundary 4: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #18 at boundary 4: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #19 at boundary 4: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #20 at boundary 4: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #21 at boundary 4: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #22 at boundary 4: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 bnd 4/288: frontierIn=250000 cand=26791144 afterDom=533830 kept=250000 cull=YES (afterDom>250000) midCulls=17 domDiscards=17757314 rss=326MB seed(e/d/i)=4/0/0 tie(e/d/i)=4/0/0 338467 trans/s elapsed=397s
+  dp32 CULL #23 at boundary 5: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #24 at boundary 5: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #25 at boundary 5: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #26 at boundary 5: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #27 at boundary 5: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #28 at boundary 5: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #29 at boundary 5: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 bnd 5/288: frontierIn=250000 cand=15717717 afterDom=600366 kept=250000 cull=YES (afterDom>250000) midCulls=7 domDiscards=11617351 rss=314MB seed(e/d/i)=5/0/0 tie(e/d/i)=5/0/0 368594 trans/s elapsed=676s
+  dp32 CULL #30 at boundary 6: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #31 at boundary 6: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #32 at boundary 6: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #33 at boundary 6: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #34 at boundary 6: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #35 at boundary 6: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #36 at boundary 6: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #37 at boundary 6: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #38 at boundary 6: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #39 at boundary 6: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #40 at boundary 6: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #41 at boundary 6: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #42 at boundary 6: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #43 at boundary 6: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #44 at boundary 6: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #45 at boundary 6: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #46 at boundary 6: accumulator compacted to 250000 (mid-layer soft cap)
