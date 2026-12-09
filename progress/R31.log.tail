@@ -1,9 +1,3 @@
-  dp32 CULL #4042 at boundary 94: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #4043 at boundary 94: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #4044 at boundary 94: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #4045 at boundary 94: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #4046 at boundary 94: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #4047 at boundary 94: accumulator compacted to 250000 (mid-layer soft cap)
   dp32 CULL #4048 at boundary 94: accumulator compacted to 250000 (mid-layer soft cap)
   dp32 CULL #4049 at boundary 94: accumulator compacted to 250000 (mid-layer soft cap)
   dp32 CULL #4050 at boundary 94: accumulator compacted to 250000 (mid-layer soft cap)
@@ -298,3 +292,9 @@
   dp32 CULL #4331 at boundary 101: accumulator compacted to 250000 (mid-layer soft cap)
   dp32 bnd 101/288: frontierIn=57214 cand=18948204 afterDom=250858 kept=250002 cull=YES (afterDom>250000) midCulls=10 domDiscards=13697346 rss=434MB seed(e/d/i)=78/0/23 tie(e/d/i)=78/0/23 255816 trans/s elapsed=45811s
   dp32 bnd 102/288: frontierIn=250002 cand=2259077 afterDom=557516 kept=250002 cull=YES (afterDom>250000) midCulls=0 domDiscards=1701561 rss=406MB seed(e/d/i)=78/0/24 tie(e/d/i)=78/0/24 256866 trans/s elapsed=45974s
+  dp32 bnd 103/288: frontierIn=250002 cand=295137 afterDom=44469 kept=44469 cull=no midCulls=0 domDiscards=250668 rss=402MB seed(e/d/i)=79/0/24 tie(e/d/i)=79/0/24 257967 trans/s elapsed=46193s
+  dp32 bnd 104/288: frontierIn=44469 cand=876642 afterDom=153008 kept=153008 cull=no midCulls=0 domDiscards=723634 rss=405MB seed(e/d/i)=80/0/24 tie(e/d/i)=80/0/24 258236 trans/s elapsed=46286s
+  dp32 bnd 105/288: frontierIn=153008 cand=1794821 afterDom=674021 kept=250002 cull=YES (afterDom>250000) midCulls=0 domDiscards=1120800 rss=447MB seed(e/d/i)=80/0/25 tie(e/d/i)=80/0/25 259077 trans/s elapsed=46567s
+  dp32 CULL #4332 at boundary 106: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #4333 at boundary 106: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 bnd 106/288: frontierIn=250002 cand=8097546 afterDom=689621 kept=250002 cull=YES (afterDom>250000) midCulls=2 domDiscards=6407925 rss=458MB seed(e/d/i)=80/0/26 tie(e/d/i)=80/0/26 260189 trans/s elapsed=46874s
