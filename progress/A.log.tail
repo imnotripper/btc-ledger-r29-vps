@@ -1,22 +1,3 @@
-  dp29 CULL #14767 at boundary 285: accumulator compacted to 250000 (mid-layer soft cap)
-  dp29 CULL #14768 at boundary 285: accumulator compacted to 250000 (mid-layer soft cap)
-  dp29 CULL #14769 at boundary 285: accumulator compacted to 250000 (mid-layer soft cap)
-  dp29 CULL #14770 at boundary 285: accumulator compacted to 250000 (mid-layer soft cap)
-  dp29 CULL #14771 at boundary 285: accumulator compacted to 250000 (mid-layer soft cap)
-  dp29 CULL #14772 at boundary 285: accumulator compacted to 250000 (mid-layer soft cap)
-  dp29 CULL #14773 at boundary 285: accumulator compacted to 250000 (mid-layer soft cap)
-  dp29 CULL #14774 at boundary 285: accumulator compacted to 250000 (mid-layer soft cap)
-  dp29 CULL #14775 at boundary 285: accumulator compacted to 250000 (mid-layer soft cap)
-  dp29 CULL #14776 at boundary 285: accumulator compacted to 250000 (mid-layer soft cap)
-  dp29 CULL #14777 at boundary 285: accumulator compacted to 250000 (mid-layer soft cap)
-  dp29 CULL #14778 at boundary 285: accumulator compacted to 250000 (mid-layer soft cap)
-  dp29 CULL #14779 at boundary 285: accumulator compacted to 250000 (mid-layer soft cap)
-  dp29 CULL #14780 at boundary 285: accumulator compacted to 250000 (mid-layer soft cap)
-  dp29 CULL #14781 at boundary 285: accumulator compacted to 250000 (mid-layer soft cap)
-  dp29 CULL #14782 at boundary 285: accumulator compacted to 250000 (mid-layer soft cap)
-  dp29 CULL #14783 at boundary 285: accumulator compacted to 250000 (mid-layer soft cap)
-  dp29 CULL #14784 at boundary 285: accumulator compacted to 250000 (mid-layer soft cap)
-  dp29 bnd 285/288: frontierIn=250001 cand=211456909 afterDom=387796 kept=250000 cull=YES (afterDom>250000) midCulls=108 domDiscards=157069113 rss=474MB seed(e/d/i)=212/0/73 501514 trans/s elapsed=67361s
   dp29 CULL #14785 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
   dp29 CULL #14786 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
   dp29 CULL #14787 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
@@ -298,3 +279,22 @@
   dp29 CULL #15061 at boundary 288: accumulator compacted to 250000 (mid-layer soft cap)
   dp29 CULL #15062 at boundary 288: accumulator compacted to 250000 (mid-layer soft cap)
   dp29 CULL #15063 at boundary 288: accumulator compacted to 250000 (mid-layer soft cap)
+  dp29 CULL #15064 at boundary 288: accumulator compacted to 250000 (mid-layer soft cap)
+  dp29 ckpt @ boundary 288: 250001 states 22000088B sha256=54269e747c4ce4a3… bpOffset=519513000 roundTrip=OK
+  dp29 bnd 288/288: frontierIn=250001 cand=134173004 afterDom=311197 kept=250001 cull=YES (afterDom>250000) midCulls=54 domDiscards=106861807 rss=531MB seed(e/d/i)=213/0/75 487058 trans/s elapsed=70651s
+file:///root/btc-ledger-r29-vps/runs/A-work/optimize30.js:2837
+        codes.push(r.code);
+              ^
+
+RangeError: Invalid array length
+    at Array.push (<anonymous>)
+    at reconstructNode (file:///root/btc-ledger-r29-vps/runs/A-work/optimize30.js:2837:15)
+    at dp29LoopFrom (file:///root/btc-ledger-r29-vps/runs/A-work/optimize30.js:3184:25)
+    at dp29ResumeFromManifest (file:///root/btc-ledger-r29-vps/runs/A-work/optimize30.js:3279:12)
+    at dp29ResumeCmd (file:///root/btc-ledger-r29-vps/runs/A-work/optimize30.js:3290:5)
+    at file:///root/btc-ledger-r29-vps/runs/A-work/optimize30.js:1757:5
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.5
