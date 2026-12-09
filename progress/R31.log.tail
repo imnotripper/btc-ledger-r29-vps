@@ -1,10 +1,3 @@
-  dp32 CULL #5468 at boundary 127: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #5469 at boundary 127: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #5470 at boundary 127: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #5471 at boundary 127: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #5472 at boundary 127: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #5473 at boundary 127: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #5474 at boundary 127: accumulator compacted to 250000 (mid-layer soft cap)
   dp32 bnd 127/288: frontierIn=250000 cand=89251093 afterDom=715415 kept=250000 cull=YES (afterDom>250000) midCulls=77 domDiscards=50035678 rss=453MB seed(e/d/i)=98/0/29 tie(e/d/i)=97/0/30 258775 trans/s elapsed=53978s
   dp32 CULL #5475 at boundary 128: accumulator compacted to 250000 (mid-layer soft cap)
   dp32 CULL #5476 at boundary 128: accumulator compacted to 250000 (mid-layer soft cap)
@@ -298,3 +291,10 @@
   dp32 CULL #5759 at boundary 133: accumulator compacted to 250000 (mid-layer soft cap)
   dp32 CULL #5760 at boundary 133: accumulator compacted to 250000 (mid-layer soft cap)
   dp32 CULL #5761 at boundary 133: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #5762 at boundary 133: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #5763 at boundary 133: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #5764 at boundary 133: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #5765 at boundary 133: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 CULL #5766 at boundary 133: accumulator compacted to 250000 (mid-layer soft cap)
+  dp32 bnd 133/288: frontierIn=250001 cand=37343249 afterDom=600181 kept=250001 cull=YES (afterDom>250000) midCulls=10 domDiscards=31743068 rss=483MB seed(e/d/i)=101/0/32 tie(e/d/i)=103/0/30 259957 trans/s elapsed=56356s
+  dp32 bnd 134/288: frontierIn=250001 cand=2511905 afterDom=344359 kept=250001 cull=YES (afterDom>250000) midCulls=0 domDiscards=2167546 rss=501MB seed(e/d/i)=101/0/33 tie(e/d/i)=104/0/30 261194 trans/s elapsed=56781s
