@@ -2816,13 +2816,14 @@ function cullAccumulator() {
 // --- disk-backed backpointers -------------------------------------------
 var bpFd;
 var nodeCounter;
+var bpWritePos = 0;
 function bpWriteBatch(prev, code, n) {
     const buf = Buffer.allocUnsafe(n * 8);
     for (let i = 0; i < n; i++) {
         buf.writeUInt32LE(prev[i] >>> 0, i * 8);
         buf.writeUInt32LE(code[i] >>> 0, i * 8 + 4);
     }
-    writeSync(bpFd, buf, 0, n * 8);
+    writeSync(bpFd, buf, 0, n * 8, bpWritePos); bpWritePos += n * 8;
 }
 function bpReadRecord(node) {
     const buf = Buffer.allocUnsafe(8);
@@ -3085,7 +3086,8 @@ function dp29InitFresh(capPpm, W) {
     buildLatestBefore();
     gBpPath = `${repoDir}/rounds/r29-bp-${ckptTag}.bin`;
     dp29BuildIncumbent();
-    bpFd = openSync(gBpPath, "w+"); // read/write: the terminal phase reads backpointers back from this fd
+    bpFd = openSync(gBpPath, "w+");
+  bpWritePos = 0; // read/write: the terminal phase reads backpointers back from this fd
     dp29WriteSeedChain();
     log(`  dp29: backpointers -> ${gBpPath} (seed chain = nodes 0..${NSTEPS})`);
     dp29AllocLayer(W);
@@ -3270,6 +3272,7 @@ function dp29ResumeFromManifest(tag, capPpm, W, minutes) {
     log(`  dp29resume: checkpoint boundary=${m.boundary} states=${m.layerCount} sha256=${String(m.sha256).slice(0, 16)}… verified on load; layer hash now ${layerHash().slice(0, 16)}…`);
     bpFd = openSync(gBpPath, "r+");
     ftruncateSync(bpFd, m.bpOffset);
+  bpWritePos = m.bpOffset;
     nodeCounter = m.nodeCounter;
     gTrans = m.trans;
     dp29CullCount = m.culls;

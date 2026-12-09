@@ -2414,13 +2414,14 @@ function cullAccumulator(): void {
 // --- disk-backed backpointers -------------------------------------------
 var bpFd: number;
 var nodeCounter: number;
+var bpWritePos: number = 0;
 function bpWriteBatch(prev: Int32Array, code: Int32Array, n: number): void {
   const buf = Buffer.allocUnsafe(n * 8);
   for (let i = 0; i < n; i++) {
     buf.writeUInt32LE(prev[i] >>> 0, i * 8);
     buf.writeUInt32LE(code[i] >>> 0, i * 8 + 4);
   }
-  writeSync(bpFd, buf, 0, n * 8);
+  writeSync(bpFd, buf, 0, n * 8, bpWritePos); bpWritePos += n * 8;
 }
 function bpReadRecord(node: number): { prev: number; code: number } {
   const buf = Buffer.allocUnsafe(8);
@@ -2682,7 +2683,8 @@ function dp32InitFresh(capPpm: number, W: number): void {
   buildLatestBefore();
   gBpPath = `${repoDir}/rounds/r31-bp-${ckptTag}.bin`;
   dp32BuildSeeds();
-  bpFd = openSync(gBpPath, "w+"); // read/write: the terminal phase reads backpointers back from this fd
+  bpFd = openSync(gBpPath, "w+");
+  bpWritePos = 0; // read/write: the terminal phase reads backpointers back from this fd
   dp32WriteSeedChains();
   log(`  dp32: backpointers -> ${gBpPath} (seed chains = nodes 0..${NSTEPS} R18, ${TIE_NODE_BASE}..${TIE_NODE_BASE + NSTEPS} tie)`);
   dp32AllocLayer(W);
@@ -2822,6 +2824,7 @@ function dp32ResumeFromManifest(tag: string, capPpm: number, W: number, minutes:
   log(`  dp32resume: checkpoint boundary=${m.boundary} states=${m.layerCount} sha256=${String(m.sha256).slice(0, 16)}… verified on load; layer hash now ${layerHash().slice(0, 16)}…`);
   bpFd = openSync(gBpPath, "r+");
   ftruncateSync(bpFd, m.bpOffset);
+  bpWritePos = m.bpOffset;
   nodeCounter = m.nodeCounter;
   gTrans = m.trans; dp32CullCount = m.culls;
   gSeedExact = m.seedExact; gSeedDom = m.seedDom; gSeedInj = m.seedInj;
