@@ -1,4 +1,4 @@
-BTC Ledger R29 progress — updated 2026-12-10T20:15:01+00:00
+BTC Ledger R29 progress — updated 2026-12-10T20:30:05+00:00
 == config A ==
   dp29 bnd 288/288: frontierIn=250001 cand=134173004 afterDom=311197 kept=250001 cull=YES (afterDom>250000) midCulls=54 domDiscards=106861807 rss=531MB seed(e/d/i)=213/0/75 487058 trans/s elapsed=70651s
   dp29 BEST terminal: score=1.429528558576 final=1.437163458933 ddPpm=5312 node=288 (R18=1.429528558576, submit bar >1.429528558583)
@@ -9,5 +9,5 @@ BTC Ledger R29 progress — updated 2026-12-10T20:15:01+00:00
   dp29 bnd 21/288: frontierIn=2000000 cand=950437681 afterDom=3801136 kept=2000000 cull=YES (afterDom>2000000) midCulls=340 domDiscards=776636545 rss=1778MB seed(e/d/i)=20/0/1 389276 trans/s elapsed=55709s
 == config R31 ==
   dp32 bnd 288/288: frontierIn=250002 cand=134186713 afterDom=425031 kept=250002 cull=YES (afterDom>250000) midCulls=54 domDiscards=106761682 rss=699MB seed(e/d/i)=209/0/79 tie(e/d/i)=207/0/81 245977 trans/s elapsed=148685s
-  dp32 BEST terminal: score=1.429528558583 final=1.437163458941 ddPpm=5312 node=577 (R18=1.429528558576, cluster=1.429528558583/1.437163458941 — win: score above, or equal score with higher final)
-  dp32 DONE: trans=36573044683 candTotal=24097311172 seed(e/d/i)=209/0/79 tie(e/d/i)=207/0/81 culls=15066 peakRSS=711MB elapsed=148685s
+dp32 DONE POST31: seeds=1 polish_best=1429528558583 bar=1429528558584 verdict=NO WIN
+dp32 BEST POST31-CANDIDATE score=1429528558583 final=1437163458941 phase=extract

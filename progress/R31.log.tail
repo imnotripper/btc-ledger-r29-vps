@@ -1,40 +1,3 @@
-  dp32 CULL #14807 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14808 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14809 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14810 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14811 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14812 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14813 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14814 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14815 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14816 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14817 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14818 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14819 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14820 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14821 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14822 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14823 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14824 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14825 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14826 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14827 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14828 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14829 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14830 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14831 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14832 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14833 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14834 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14835 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14836 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14837 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14838 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14839 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14840 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14841 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14842 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
-  dp32 CULL #14843 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
   dp32 CULL #14844 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
   dp32 CULL #14845 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
   dp32 CULL #14846 at boundary 286: accumulator compacted to 250000 (mid-layer soft cap)
@@ -298,3 +261,40 @@ extract31: examined=300 exact-mismatches=0 passing=1
   seed 0: score=1429528558583 final=1437163458941 ddPpm=5312 trades=57 diff=12
 POST31 EXTRACT: 1 seeds (best 1429528558583)
 polish31: 1 seeds over 1 workers, evals/seed=3000000, seconds/seed=1800
+polish seed 0: seed=1429528558583 best=1429528558583 final=1437163458941 evals=3000000 526s -> post31-polish-0.json
+dp32 DONE POST31: seeds=1 polish_best=1429528558583 bar=1429528558584 verdict=NO WIN
+microsweep31: seed score=1429528558583 orders=57 classes=pct,pair,delete,insert
+microsweep worker pct/1: evals=570 best=1429528558583
+microsweep worker pct/2: evals=570 best=1429528558583
+microsweep worker pct/4: evals=570 best=1429528558583
+microsweep worker pct/0: evals=570 best=1429528558583
+microsweep worker pct/6: evals=570 best=1429528558583
+microsweep worker pct/3: evals=570 best=1429528558583
+microsweep worker pct/5: evals=570 best=1429528558583
+microsweep worker pct/7: evals=570 best=1429528558583
+microsweep worker pair/7: evals=9576 best=1429528558583
+microsweep worker pair/5: evals=9576 best=1429528558583
+microsweep worker delete/0: evals=8 best=1429528558583
+microsweep worker pair/1: evals=9576 best=1429528558583
+microsweep worker pair/0: evals=9576 best=1429528558583
+microsweep worker delete/2: evals=8 best=1429528558583
+microsweep worker delete/1: evals=8 best=1429170168011
+microsweep worker delete/3: evals=7 best=1429528558583
+microsweep worker pair/3: evals=9576 best=1429528558583
+microsweep worker pair/2: evals=9576 best=1429528558583
+microsweep worker delete/5: evals=7 best=1429528558583
+microsweep worker delete/6: evals=7 best=1429141902228
+microsweep worker delete/4: evals=7 best=1429528558583
+microsweep worker pair/4: evals=9576 best=1429528558583
+microsweep worker delete/7: evals=7 best=1429528558583
+microsweep worker insert/0: evals=807 best=1429528558583
+microsweep worker insert/2: evals=807 best=1429528558583
+microsweep worker pair/6: evals=9576 best=1429528558583
+microsweep worker insert/1: evals=807 best=1429528558583
+microsweep worker insert/4: evals=807 best=1429528558583
+microsweep worker insert/3: evals=807 best=1429528558583
+microsweep worker insert/5: evals=807 best=1429528558583
+microsweep worker insert/6: evals=807 best=1429528558583
+microsweep worker insert/7: evals=807 best=1429528558583
+dp32 MICROSWEEP POST31: seed=1429528558583 best=1429528558583 evals=87683
+dp32 BEST POST31-CANDIDATE score=1429528558583 final=1437163458941 phase=extract
